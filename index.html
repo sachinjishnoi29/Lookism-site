@@ -1,88 +1,119 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Read Lookism</title>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Neeraj Read Lookism</title>
+
 <style>
-:root{
-  --bg:#05060a;
-  --neon:#6a7cff;
-  --purple:#9a5cff;
+body{
+margin:0;
+background:black;
+color:white;
+font-family:Arial, Helvetica, sans-serif;
+text-align:center;
+overflow-x:hidden;
 }
-*{box-sizing:border-box;margin:0;padding:0;font-family:'Poppins',sans-serif}
-body{background:var(--bg);color:white;overflow-x:hidden}
-section{min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:40px}
-.hero{
-  background:radial-gradient(circle at center,#0c0f1f,#000);
-  flex-direction:column;
+
+#intro{
+height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+background:radial-gradient(circle at center, #111 0%, #000 70%);
 }
-.glow{font-size:3rem;font-weight:800;color:white;text-shadow:0 0 15px var(--neon),0 0 30px var(--purple)}
-.subtitle{opacity:.8;margin-top:15px}
-.countdown{font-size:6rem;margin-top:40px;animation:pulse 1s infinite}
-@keyframes pulse{0%{transform:scale(1)}50%{transform:scale(1.1)}100%{transform:scale(1)}}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:30px;width:100%;max-width:1100px}
-.card{background:linear-gradient(145deg,#0a0d1f,#02030a);border-radius:20px;padding:30px;transition:.4s;box-shadow:0 0 10px rgba(106,124,255,.15)}
-.card:hover{transform:translateY(-10px) scale(1.02);box-shadow:0 0 25px var(--neon)}
-.card h3{margin-bottom:10px;color:#9aa7ff}
-.quote{font-size:2.3rem;font-weight:600;max-width:800px;line-height:1.4}
-.cta-btn{padding:18px 40px;font-size:1.3rem;border:none;border-radius:50px;background:linear-gradient(90deg,var(--neon),var(--purple));color:white;cursor:pointer;transition:.3s}
-.cta-btn:hover{transform:scale(1.08);box-shadow:0 0 25px var(--purple)}
-.small{opacity:.7;margin-top:15px;font-size:.9rem}
-.fade{opacity:0;transform:translateY(40px);transition:1s}
-.fade.show{opacity:1;transform:translateY(0)}
+
+h1{
+font-size:40px;
+letter-spacing:3px;
+animation:glow 1.5s infinite alternate;
+}
+
+@keyframes glow{
+from{ text-shadow:0 0 10px #fff; }
+to{ text-shadow:0 0 30px #ff0000,0 0 60px #ff0000;}
+}
+
+#timer{
+font-size:60px;
+margin-top:20px;
+color:red;
+}
+
+#main{
+display:none;
+padding:40px;
+animation:fade 2s forwards;
+}
+
+@keyframes fade{
+from{opacity:0; transform:translateY(40px);}
+to{opacity:1; transform:translateY(0);}
+}
+
+img{
+width:90%;
+max-width:400px;
+margin:20px 0;
+border-radius:15px;
+box-shadow:0 0 25px red;
+}
+
+button{
+padding:15px 40px;
+font-size:18px;
+background:red;
+border:none;
+border-radius:30px;
+color:white;
+cursor:pointer;
+box-shadow:0 0 20px red;
+transition:0.3s;
+}
+
+button:hover{
+transform:scale(1.1);
+background:#ff3c3c;
+}
 </style>
 </head>
+
 <body>
 
-<section class="hero">
-  <div class="glow">Neeraj… You Need To Read LOOKISM</div>
-  <div class="subtitle">Ek story jo sirf comic nahi… reality hai.</div>
-  <div class="countdown" id="count">5</div>
-</section>
+<div id="intro">
+<h1>NEERAJ</h1>
+<h2>READ LOOKISM MANHWA</h2>
+<div id="timer">5</div>
+</div>
 
-<section id="cardsSection">
-  <div class="cards">
-    <div class="card fade"><h3>Weak Outside</h3><p>Log tumhe judge karte hain… bina jaane tum kaun ho.</p></div>
-    <div class="card fade"><h3>Strong Inside</h3><p>Real power body nahi… mindset hota hai.</p></div>
-    <div class="card fade"><h3>Two Lives</h3><p>Ek life jo duniya dekhti hai… aur ek jo tum chhupate ho.</p></div>
-    <div class="card fade"><h3>Reality Hits Hard</h3><p>School life utni simple nahi jitni lagti hai.</p></div>
-  </div>
-</section>
+<div id="main">
+<h1>WELCOME TO LOOKISM WORLD</h1>
 
-<section>
-  <div class="quote fade">This isn't a fighting story…<br>This is a life story.</div>
-</section>
+<img src="https://i.imgur.com/2DhmtJ4.jpeg">
+<img src="https://i.imgur.com/V5mQO8I.jpeg">
+<img src="https://i.imgur.com/zY6N3kT.jpeg">
 
-<section>
-  <div>
-    <button class="cta-btn">Neeraj — Start Reading Now</button>
-    <div class="small">Sirf 5 chapters… phir khud addict ho jayega.</div>
-  </div>
-</section>
+<br><br>
+<button onclick="window.open('https://www.webtoons.com/en/drama/lookism/list?title_no=1049','_blank')">
+START READING
+</button>
+</div>
 
 <script>
-let count=5;
-const el=document.getElementById('count');
-const timer=setInterval(()=>{
-  count--;
-  if(count>=0) el.textContent=count;
-  if(count===0){
-    clearInterval(timer);
-    setTimeout(()=>{
-      document.getElementById('cardsSection').scrollIntoView({behavior:'smooth'});
-    },500);
-  }
+let time=5;
+let timer=document.getElementById("timer");
+
+let countdown=setInterval(()=>{
+time--;
+timer.textContent=time;
+
+if(time==0){
+clearInterval(countdown);
+document.getElementById("intro").style.display="none";
+document.getElementById("main").style.display="block";
+}
 },1000);
-
-const observer=new IntersectionObserver(entries=>{
-  entries.forEach(entry=>{
-    if(entry.isIntersecting) entry.target.classList.add('show');
-  })
-},{threshold:.2});
-
-document.querySelectorAll('.fade').forEach(el=>observer.observe(el));
 </script>
 
 </body>
